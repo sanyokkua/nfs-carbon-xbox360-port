@@ -1,0 +1,49 @@
+# Need for Speed Carbon: what only this game's program can tell the recompiler. mac/build_game.sh puts the paths before it, and after it the
+# helper addresses and the functions that tools/recomp/analyse.py found.
+setjmp_address = 0x8279CE90
+longjmp_address = 0x8279B1E0
+skip_lr = false
+skip_msr = false
+ctr_as_local = false
+xer_as_local = false
+reserved_as_local = false
+cr_as_local = false
+non_argument_as_local = false
+non_volatile_as_local = false
+
+[[midasm_hook]]
+name = "carbon_view_scale"              # a view's projection, before it is stored
+address = 0x822CED84
+registers = ["r7", "f5", "f11"]
+[[midasm_hook]]
+name = "carbon_front_end_scale"         # the matrix of menus and gauges
+address = 0x8250ADC0
+registers = ["f13", "f0"]
+[[midasm_hook]]
+name = "carbon_mirror_place"            # the rear-view mirror, which has no matrix
+address = 0x825054C0
+registers = ["f1", "f2", "f3", "f4"]
+[[midasm_hook]]
+name = "carbon_mirror_place"            # the small picture of the crew member who talks, placed the same way
+address = 0x825056F0
+registers = ["f1", "f2", "f3", "f4"]
+[[midasm_hook]]
+name = "carbon_shadow_view"             # the part of the world that the shadows cover, two versions
+address = 0x824FCA68
+registers = ["f4", "f5"]
+[[midasm_hook]]
+name = "carbon_shadow_view"
+address = 0x824FD910
+registers = ["f3", "f5"]
+[[midasm_hook]]
+name = "carbon_light_trail"             # a car has put its newest place into the trail of its nitrous
+address = 0x825AA7F4
+registers = ["r24", "r30"]
+[[midasm_hook]]
+name = "carbon_world_view_cursor"       # the step of the cursor on the whole map
+address = 0x822F3CC0
+registers = ["f31", "f30"]
+[[midasm_hook]]
+name = "carbon_map_cursor"              # the part of the cursor's speed that does not go by time
+address = 0x822E5D20
+registers = ["f0"]

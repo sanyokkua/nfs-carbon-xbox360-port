@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "carbon",
+  "title": "Need for Speed Carbon",
+  "disc": "Need for Speed Carbon - Collector's Edition (USA)",
+  "prefix": "CARBON",
+  "bundle_id": "io.github.sanyokkua.carbon",
+  "category": "public.app-category.racing-games",
+  "ready": true,
+  "not_ready_message": "",
+  "xex": {
+    "title_id": "0x454107EC",
+    "sha256": "922c7a1a2fc77405c43aac5159ad67fb0414c872084abc3335c68dbb4bec1815",
+    "edition": "USA, Collector's Edition",
+    "other_editions": {
+      "947f95c7306eabf5bc72972938df57a922798bafbc02edf1a9107f0462c721e1": "USA, standard edition"
+    }
+  },
+  "frameworks": [
+    "libSDL3.0.dylib",
+    "libxma.dylib"
+  ],
+  "copy": [
+    "default.xex",
+    "Movies",
+    "NFS"
+  ],
+  "data_files": [
+    "*.wmv",
+    "ZDIR.BIN",
+    "ZZDATA*"
+  ],
+  "space_needed_mb": 7000
+}
